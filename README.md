@@ -8,14 +8,39 @@ A multi-token faucet contract for Ethereum testnets. Users can claim supported E
 - **Flexible claiming** - Default amounts or custom amounts per claim
 - **Gas-sponsored claims** - Claim on behalf of another address
 - **Owner controls** - Add/remove tokens, set claim amounts, withdraw funds
+- **Upgradeable (UUPS)** - Contract can be upgraded by owner
+
+## Contracts
+
+| Contract | Description |
+|----------|-------------|
+| `Faucet.sol` | Standard non-upgradeable implementation |
+| `FaucetUpgradeable.sol` | UUPS-upgradeable implementation |
 
 ## Contract Details
 
 | Property | Value |
 |----------|-------|
-| Solidity Version | 0.8.20 |
+| Solidity Version | 0.8.23 |
 | License | MIT |
-| Dependencies | OpenZeppelin Contracts |
+| Dependencies | OpenZeppelin Contracts, OpenZeppelin Upgradeable |
+| Upgrade Pattern | UUPS (Universal Upgradeable Proxy Standard) |
+
+## Upgradeable Architecture
+
+**UUPS Pattern**: The upgrade logic lives in the implementation contract, not the proxy. Uses OpenZeppelin's `UUPSUpgradeable` and `Initializable`.
+
+**Deployment Flow**:
+1. Deploy implementation contract (`FaucetUpgradeable`)
+2. Deploy proxy pointing to implementation
+3. Call `initialize()` on the proxy
+4. Interact through proxy address
+
+**Upgrading**:
+- Call `upgradeTo()` or `upgradeToAndCall()` on the proxy
+- Only owner can authorize upgrades via `_authorizeUpgrade()`
+
+**Storage Safety**: Never remove or reorder existing storage variables when upgrading.
 
 ## Installation
 
@@ -72,24 +97,28 @@ forge snapshot
 
 ## Deployment
 
-### Deploy to Sepolia
+### Standard Faucet
 
 ```bash
-forge script script/DeployFaucet.s.sol \
-  --rpc-url sepolia \
-  --broadcast \
-  --account <your-account-name>
+forge script script/DeployFaucet.s.sol --rpc-url sepolia --broadcast --account <account>
 ```
 
-Foundry will prompt for your keystore password automatically.
+### Upgradeable Faucet
+
+**Deploy:**
+```bash
+forge script script/DeployFaucetUpgradeable.s.sol --rpc-url sepolia --broadcast --account <account>
+```
+
+**Upgrade:**
+```bash
+forge script script/UpgradeFaucet.s.sol --rpc-url sepolia --broadcast --account <account>
+```
 
 ### Verify Contract on Etherscan
 
 ```bash
-forge verify-contract \
-  <contract-address> \
-  src/Faucet.sol:Faucet \
-  --chain sepolia
+forge verify-contract <contract-address> src/Faucet.sol:Faucet --chain sepolia
 ```
 
 ### Using Different Networks
@@ -107,10 +136,7 @@ mainnet = { key = "${ETHERSCAN_API_KEY}" }
 Then deploy with:
 
 ```bash
-forge script script/DeployFaucet.s.sol \
-  --rpc-url mainnet \
-  --broadcast \
-  --account <your-account-name>
+forge script script/DeployFaucet.s.sol --rpc-url mainnet --broadcast --account <your-account-name>
 ```
 
 
