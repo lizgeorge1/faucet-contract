@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity ^0.8.23;
 
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -79,7 +79,8 @@ contract Faucet is Ownable {
         TokenInfo memory info = tokens[token];
         if (!info.enabled) revert TokenNotSupported(token);
 
-        IERC20(token).transfer(recipient, amount);
+        bool success = IERC20(token).transfer(recipient, amount);
+        require(success, "Transfer failed");
         emit Claimed(recipient, token, amount);
     }
 
