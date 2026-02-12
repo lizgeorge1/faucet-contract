@@ -1,0 +1,16 @@
+
+[profile.default]
+src = 'src'
+out = 'out'
+libs = ['lib']
+remappings = []
+fs_permissions = [{ access = "read", path = "./broadcast" }]
+solc = "0.8.20"
+
+[etherscan]
+sepolia = { key = "${ETHERSCAN_API_KEY}" }
+
+[rpc_endpoints]
+sepolia = "${ETH_RPC_URL_SEPOLIA}"
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
