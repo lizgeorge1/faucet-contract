@@ -3,9 +3,15 @@
 src = 'src'
 out = 'out'
 libs = ['lib']
-remappings = []
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "@openzeppelin/contracts-upgradeable/=lib/openzeppelin-contracts-upgradeable/contracts/"
+]
 fs_permissions = [{ access = "read", path = "./broadcast" }]
-solc = "0.8.20"
+solc = "0.8.23"
+# Explicit sender for the 'piggy' keystore account (0x180c5f2aBF35442Fb4425A1edBF3B5faDFc2208D)
+# This prevents Foundry from silently falling back to DEFAULT_SENDER when keystore auth fails
+sender = "0x180c5f2aBF35442Fb4425A1edBF3B5faDFc2208D"
 
 [etherscan]
 sepolia = { key = "${ETHERSCAN_API_KEY}" }
