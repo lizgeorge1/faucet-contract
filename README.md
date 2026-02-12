@@ -95,6 +95,17 @@ forge fmt
 forge snapshot
 ```
 
+## Deployed Contracts
+
+### Sepolia Testnet
+
+| Contract | Address | Type |
+|----------|---------|------|
+| FaucetUpgradeable (Proxy) | [`0x45BDD4dA991c8C1DB6F10428bFcA94cB9B47fb93`](https://sepolia.etherscan.io/address/0x45BDD4dA991c8C1DB6F10428bFcA94cB9B47fb93) | UUPS Proxy |
+| FaucetUpgradeable (Logic) | [`0x9aCe62453bEe3636DC1582EC00bc1Cc4Bda61Bd6`](https://sepolia.etherscan.io/address/0x9aCe62453bEe3636DC1582EC00bc1Cc4Bda61Bd6) | Implementation |
+
+**Important:** Always interact with the **Proxy** address.
+
 ## Deployment
 
 ### Standard Faucet
